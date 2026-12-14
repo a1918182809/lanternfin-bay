@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanternfin Bay — a fishing game</title>
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<canvas id="game" aria-label="Lanternfin Bay: cast from your skiff, hook fish and fight them on a tension line"></canvas>
+
+<header id="hud">
+  <div class="hud-group">
+    <div class="brand"><span class="brand-fish"></span>Lanternfin Bay</div>
+    <div class="pill clock"><span id="sun-dial" class="dial"></span><b id="hud-day">Day 1</b><span id="hud-clock">06:00</span></div>
+  </div>
+  <div class="hud-group">
+    <div class="pill" title="Coins in your purse"><span class="coin"></span><b id="hud-coins">0</b></div>
+    <div class="pill" title="Fish landed today">Catch <b id="hud-catch">0</b></div>
+    <div class="pill" title="What today is worth so far">Today <b id="hud-earn">0</b><span class="coin sm"></span></div>
+    <button class="hbtn" data-open="journal">Journal <b id="hud-dex">0/12</b><kbd>J</kbd></button>
+    <button class="hbtn" data-open="log">Log<kbd>L</kbd></button>
+    <button class="hbtn" data-open="shop">Shop<kbd>B</kbd></button>
+    <button class="hbtn" id="btn-mute">Sound<kbd>M</kbd></button>
+  </div>
+</header>
+
+<aside id="depth">
+  <div class="depth-title">Depth</div>
+  <div class="depth-track">
+    <div id="depth-zones"></div>
+    <div id="depth-limit" title="Your line reaches this deep"><span>line</span></div>
+    <div id="depth-marker"></div>
+  </div>
+  <div class="depth-read"><b id="depth-value">0 m</b><span id="depth-zone">Sunlit Shallows</span></div>
+</aside>
+
+<div id="cast-meter"><div class="cast-track"><div id="cast-fill"></div></div><span>POWER</span></div>
+
+<div id="bite-prompt"><div class="bang">!</div><div class="txt">STRIKE!</div><div class="bt"><i id="bite-timer"></i></div></div>
+
+<section id="fight" data-state="sweet">
+  <div class="fight-head"><b id="fight-name">Something unknown…</b><span id="fight-weight"></span><span id="fight-line"></span></div>
+  <div class="tension">
+    <div class="t-zone slack"></div><div class="t-zone sweet"></div><div class="t-zone warn"></div><div class="t-zone danger"></div>
+    <div id="tension-fill"></div>
+    <div id="tension-needle"></div>
+  </div>
+  <div class="tension-labels"><span>SLACK</span><span>SWEET SPOT</span><span>SNAP</span></div>
+  <div class="stamina"><span>Fish stamina</span><div class="st-track"><i id="stamina-fill"></i></div></div>
+  <div id="fight-status">Hold to reel</div>
+</section>
+
+<div id="hint"></div>
+<div id="toasts"></div>
+
+<section id="catch-card">
+  <div id="cc-ribbon">CAUGHT!</div>
+  <canvas id="cc-portrait"></canvas>
+  <h2 id="cc-name"></h2>
+  <div id="cc-rarity" class="rarity"></div>
+  <div id="cc-stats" class="cc-stats"></div>
+  <p id="cc-desc"></p>
+  <div id="cc-count"></div>
+  <div class="cc-hint">Click or press <kbd>Space</kbd> to keep fishing</div>
+</section>
+
+<section id="book" class="book">
+  <div class="book-inner">
+    <nav id="book-tabs">
+      <button class="tab" data-tab="journal">Journal</button>
+      <button class="tab" data-tab="log">Log</button>
+      <button class="tab" data-tab="shop">Shop</button>
+    </nav>
+    <button id="book-close" title="Close (Esc)">✕</button>
+    <h2 id="book-title"></h2>
+    <div id="book-sub"></div>
+    <div id="book-body"></div>
+  </div>
+</section>
+
+<section id="start-screen">
+  <div class="start-card">
+    <div class="start-kicker">an original fishing game</div>
+    <h1>Lanternfin Bay</h1>
+    <p>Row the skiff <i>Wren</i> out past the lighthouse, sink your lure through four living layers of sea, and fill the Journal with all twelve species — the legendary Tidewarden included.</p>
+    <ul class="controls">
+      <li><kbd>Hold</kbd> click / <kbd>Space</kbd><span>charge &amp; cast, reel in</span></li>
+      <li><kbd>A</kbd><kbd>D</kbd><span>row the boat</span></li>
+      <li><kbd>W</kbd><kbd>S</kbd><span>lift / sink the lure</span></li>
+      <li><kbd>J</kbd><kbd>L</kbd><kbd>B</kbd><span>Journal · Log · Shop</span></li>
+    </ul>
+    <button id="start-btn" class="primary">Cast off</button>
+  </div>
+</section>
+
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
